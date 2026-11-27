@@ -38,10 +38,13 @@ docs_dir: content
 copyright: (c) Hans Blok
 
 extra_css:
+  - stylesheets/fonts.css
   - stylesheets/extra.css
 
 extra:
   cname: www.2-minuten-it-architectuur.nl
+  # Bezoekersstatistieken zonder cookies via GoatCounter. Weglaten = niet tellen.
+  goatcounter: 2-minutes
   # src is het bronbestand (voor de actieve staat), path het pad op de site.
   menu:
     nl:

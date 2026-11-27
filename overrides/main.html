@@ -3,3 +3,20 @@
 {% block generator %}
   <!-- Verberg "Made with Material for MkDocs" -->
 {% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {# Open Sans wordt zelf gehost (stylesheets/fonts.css), zodat er geen
+     verzoek naar Google gaat. De meest gebruikte letter laden we vooraf. #}
+  <link rel="preload" href="{{ 'assets/fonts/open-sans-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {#- Bezoekersstatistieken zonder cookies. count.js wordt zelf gehost; alleen
+      de telling gaat naar GoatCounter. Op localhost wordt niet geteld. -#}
+  {% if config.extra.goatcounter %}
+    <script data-goatcounter="https://{{ config.extra.goatcounter }}.goatcounter.com/count"
+            async src="{{ 'assets/js/count.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

@@ -1,7 +1,16 @@
+{#-
+  Voettekst: copyright en een link naar de privacypagina in de taal van de
+  huidige pagina.
+-#}
+{% set is_english = page and page.file.src_uri.startswith("en/") %}
 <div class="md-copyright">
   {% if config.copyright %}
     <div class="md-copyright__highlight">
       {{ config.copyright }}
+      <span class="md-copyright__sep" aria-hidden="true">·</span>
+      <a class="md-copyright__link" href="{{ ('en/privacy/' if is_english else 'privacy/') | url }}">
+        {{- 'Privacy and cookies' if is_english else 'Privacy en cookies' -}}
+      </a>
     </div>
   {% endif %}
 </div>

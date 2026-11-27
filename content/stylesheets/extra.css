@@ -1,7 +1,8 @@
 /* =====================================================================
    2 Minuten IT-Architectuur
    Design tokens, typografie en componenten boven op Material for MkDocs.
-   Geen externe fonts: alles draait op de systeemletter van het apparaat.
+   Lettertype: Open Sans (zelf gehost via fonts.css, variabel 300-800),
+   met de systeemletter als terugval.
    ===================================================================== */
 
 /* ---------- 1. Design tokens ---------- */
@@ -44,7 +45,7 @@
   --tfa-radius: 6px;
 
   /* Material overschrijven */
-  --md-text-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-text-font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --md-code-font: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --md-primary-fg-color: var(--tfa-primary);
   --md-primary-fg-color--dark: var(--tfa-primary-dark);
@@ -1057,10 +1058,29 @@ body::after {
   width: 100%;
   padding: var(--tfa-space-1) 0;
   color: var(--tfa-on-primary-soft);
+  /* Material zet hier .64rem (ca. 10px); dat is te klein om te lezen. */
+  font-size: var(--tfa-step--1);
 }
 
 .md-copyright__highlight {
   color: var(--tfa-on-primary-soft);
+}
+
+.md-copyright__sep {
+  margin: 0 0.5em;
+}
+
+.md-copyright__link,
+.md-copyright__link:visited {
+  font-size: var(--tfa-step-0);
+  font-weight: 500;
+  color: var(--tfa-on-primary-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-copyright__link:hover {
+  color: var(--tfa-on-primary);
 }
 
 /* ---------- 14. Toegankelijkheid ---------- */
